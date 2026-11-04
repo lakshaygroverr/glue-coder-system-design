@@ -9,5 +9,6 @@ One folder per episode. Each has its own README with the exact steps from the vi
 | 2. Why ChatGPT can't run on your phone (client vs server) | [ep02-chatgpt-on-your-phone](ep02-chatgpt-on-your-phone) |
 | 3. What happens when you type google.com (DNS and routing) | [ep03-what-happens-google-com](ep03-what-happens-google-com) |
 | 4. HTTP vs HTTPS (what the lock icon means) | [ep04-http-vs-https](ep04-http-vs-https) |
+| 5. DNS hands-on: build your own DNS server, block a tracker, break it and fix it | [ep05-dns](ep05-dns) |
 
 Free guides from the series: https://services.airlo.org/glue
