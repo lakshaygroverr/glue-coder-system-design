@@ -10,5 +10,6 @@ One folder per episode. Each has its own README with the exact steps from the vi
 | 3. What happens when you type google.com (DNS and routing) | [ep03-what-happens-google-com](ep03-what-happens-google-com) |
 | 4. HTTP vs HTTPS (what the lock icon means) | [ep04-http-vs-https](ep04-http-vs-https) |
 | 5. DNS hands-on: build your own DNS server, block a tracker, break it and fix it | [ep05-dns](ep05-dns) |
+| 6. IP addresses hands-on: build a home network, NAT, port forwarding, localhost, run out of addresses, IPv6 | [ep06-ip-addresses](ep06-ip-addresses) |
 
 Free guides from the series: https://services.airlo.org/glue

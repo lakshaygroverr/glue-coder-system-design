@@ -1,0 +1,11 @@
+#!/bin/bash
+# be DEVICE: open a shell that IS that device (laptop, phone, router, website, friend, neighbour, ...)
+# Prompt shows which one. Its DHCP never touches the container's own DNS settings.
+n=${1:?usage: be laptop|phone|router|website|friend|neighbour}
+mkdir -p /etc/netns/$n /root/$n; [ -f /etc/netns/$n/resolv.conf ] || : > /etc/netns/$n/resolv.conf
+cat > /tmp/rc_$n <<RC
+PS1='\[\e[1;32m\]glue-coder@$n\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
+alias dhclient='dhclient -lf /tmp/$n.leases -pf /tmp/$n.pid'
+cd /root/$n
+RC
+exec ip netns exec $n bash --rcfile /tmp/rc_$n
