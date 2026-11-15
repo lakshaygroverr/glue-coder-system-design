@@ -11,5 +11,6 @@ One folder per episode. Each has its own README with the exact steps from the vi
 | 4. HTTP vs HTTPS (what the lock icon means) | [ep04-http-vs-https](ep04-http-vs-https) |
 | 5. DNS hands-on: build your own DNS server, block a tracker, break it and fix it | [ep05-dns](ep05-dns) |
 | 6. IP addresses hands-on: build a home network, NAT, port forwarding, localhost, run out of addresses, IPv6 | [ep06-ip-addresses](ep06-ip-addresses) |
+| 7. What is an API: call real APIs, a pretend "Sign in with Google", build your own API with a key and a rate limit | [ep07-what-is-an-api](ep07-what-is-an-api) |
 
 Free guides from the series: https://services.airlo.org/glue
