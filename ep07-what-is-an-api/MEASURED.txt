@@ -1,8 +1,12 @@
-EP07 long-form, recorded 2026-11-15 13:15-13:18 UTC (recorder/record_ep7.sh -> out/ep7, glue-recorder container)
-d1 Open-Meteo current temperature_2m: Toronto (43.65,-79.38) 2.4 C; Mumbai (19.07,72.88) 28.6 C  (reading time 2026-11-15T13:15 GMT)
-d3 weather.py: Toronto, Canada 2.1 C wind 13.9 km/h; Mumbai, India 28.6 C wind 10.8 km/h; Mexico City, Mexico 7.9 C wind 1.3 km/h
+EP07 long-form v5 (variety take), recorded 2026-11-16 15:42-15:45 UTC (recorder/record_ep7b.sh -> out/ep7b, glue-recorder-apps container)
+d1 Chromium, Open-Meteo current temperature_2m: Toronto (43.65,-79.38) 8.6 C; Mumbai (19.07,72.88) 27.2 C (reading time 2026-11-16T15:30 GMT)
+d2 Chromium, signin.py: Glue Weather -> Sign in with Google -> pretend Google (localhost:9000) -> back with token tok_fd99a8940bc61844
+   -> Google's /me answered {"name": "Glue Coder", "email": "gluecoder@example.com"}; the app never received the password
+d3 VS Code terminal, weather.py: Toronto, Canada 8.1 C wind 12.3 km/h; Mumbai, India 27.2 C wind 8.8 km/h; Mexico City, Mexico 16.5 C wind 1.2 km/h
    (Toronto differs from d1 because the geocoder's Toronto point is 43.70,-79.42, not 43.65,-79.38)
-d4 json.tool Toronto 2.4; timing "200 in 0.112399 s"; octocat name "The Octocat", public_repos 8, followers 25179; unknown user -> 404
-d5 kitchen.py: no key -> 401 Unauthorized {"error": "missing or wrong API key"}; key demo-key-123 (FAKE) -> 200 menu
-d6 GitHub x-ratelimit-limit 60, remaining 55, used 5; customer.py 1-5 -> 200, 6-7 -> 429; curl -> 429 Too Many Requests, Retry-After: 10
-Dry run same morning 13:11 UTC: Toronto 1.9 C, curl 0.088/0.100/0.105 s.
+d4 Bruno: weather 200 OK 132 ms (temperature 8.6); octocat 200 OK 304 ms, name "The Octocat", public_repos 8, followers 25148;
+   unknown user 404 Not Found 185 ms
+d5 Bruno, kitchen.py: no key -> 401 Unauthorized {"error": "missing or wrong API key"}; header X-API-Key demo-key-123 (FAKE) on -> 200 OK menu
+d6 terminal: GitHub x-ratelimit-limit 60, remaining 55; customer.py 1-5 -> 200, 6-7 -> 429; curl -> 429 Too Many Requests, Retry-After: 10
+
+Earlier terminal-only take (v4), 2026-11-15 13:15 UTC: Toronto 2.4 C, Mumbai 28.6 C, curl "200 in 0.112399 s", octocat followers 25179.
