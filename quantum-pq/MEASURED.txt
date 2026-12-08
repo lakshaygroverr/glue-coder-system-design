@@ -1,0 +1,7 @@
+Recorded Dec 8 2026 in glue-recorder-node (Node 24.23.0, OpenSSL 3.5.9). Clips: glue-reels/recorder/out/qlong.
+keys.mjs (d2): RSA-2048 public key 294 bytes (DER) keygen 35.329 ms | X25519 44 bytes (DER) 0.019 ms | ML-KEM-768 1206 bytes (DER) 0.032 ms
+  (raw sizes per FIPS 203 / RFC 7748: ML-KEM-768 public key 1184 bytes, X25519 32 bytes; DER adds the algorithm header)
+handshake.mjs (d3): ciphertext 1088 bytes, Bob's and Alice's secrets match (true)
+check.mjs (d4): YES X25519MLKEM768: chatgpt.com cloudflare.com google.com youtube.com instagram.com microsoft.com apple.com
+                NO, X25519 only: github.com wikipedia.org amazon.com netflix.com
+d1: chatgpt.com DevTools Security: "TLS 1.3, X25519MLKEM768, and AES_128_GCM"

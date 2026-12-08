@@ -1,0 +1,19 @@
+meta {
+  name: 10 Buy with an idempotency key
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://localhost:8000/cars
+  body: json
+  auth: none
+}
+
+headers {
+  Idempotency-Key: order-777
+}
+
+body:json {
+  {"model": "Beach Buggy", "color": "orange"}
+}

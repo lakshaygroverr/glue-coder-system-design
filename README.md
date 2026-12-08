@@ -12,5 +12,8 @@ One folder per episode. Each has its own README with the exact steps from the vi
 | 5. DNS hands-on: build your own DNS server, block a tracker, break it and fix it | [ep05-dns](ep05-dns) |
 | 6. IP addresses hands-on: build a home network, NAT, port forwarding, localhost, run out of addresses, IPv6 | [ep06-ip-addresses](ep06-ip-addresses) |
 | 7. What is an API: call real APIs, a pretend "Sign in with Google", build your own API with a key and a rate limit | [ep07-what-is-an-api](ep07-what-is-an-api) |
+| 8. REST APIs with a GTA-style garage: GET/POST/PUT/DELETE, status codes, idempotency | [ep08-rest-apis](ep08-rest-apis) |
+| 9. Frontend vs backend: the one-cent shop, never trust the client | [ep09-frontend-backend](ep09-frontend-backend) |
+| Special: is it quantum-safe? ML-KEM keys + test any website | [quantum-pq](quantum-pq) |
 
 Free guides from the series: https://services.airlo.org/glue

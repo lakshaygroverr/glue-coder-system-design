@@ -1,0 +1,28 @@
+EP08 REST APIs (GTA 6 theme): real values from measure.sh, run 2026-11-20 22:32 UTC in glue-recorder-apps (full log: measure-run.log)
+
+Versions: fastapi 0.165.0, pydantic 2.14.4
+
+Wikipedia REST API, daily pageviews of "Grand_Theft_Auto_VI" (en.wikipedia, all-access, user). 200 in 0.18 s.
+  Nov 1  21,786      Nov 9  43,270      Nov 16 106,689
+  Nov 17 153,037     Nov 18 519,632     Nov 19 750,227  (launch day, ~34x Nov 1)
+  Nov 20 not published yet at run time (data lands the next day). Re-pull on build day.
+Wikipedia page summary API: 200, "description":"2026 video game", returns the cover image URL in "thumbnail".
+GTA 6 launch: Nov 19 2026 on PS5 / Xbox Series X|S (CBS News, Vice). PC date NOT announced (only reports).
+
+Glue City Garage API (main.py), start cash 100000, prices Neon Coupe 45000 / Beach Buggy 12000 / Police Cruiser 30000:
+  GET    /cars                         200  {"cash":100000,"cars":[]}
+  POST   /cars Neon Coupe pink         201 Created  id 1, cash_left 55000
+  GET    /cars/1                       200
+  PUT    /cars/1 color gold            200
+  DELETE /cars/1                       204 No Content (empty body)
+  DELETE /cars/1 again                 404 {"detail":"Car not found in your garage"}
+  GET    /cars/99                      404
+  POST   /cars model Tank              400 {"detail":"Pick one of: Neon Coupe, Beach Buggy, Police Cruiser"}
+  POST   /cars no model                422 Unprocessable Entity, detail names "model" "Field required"
+  DELETE /cars (whole list)            405 Method Not Allowed, header "allow: GET"
+  PUT    /wanted-level 5, twice        200 {"stars":5} both times
+  POST   /crimes, twice                {"stars":1} then {"stars":2}
+  POST   /cars with Idempotency-Key order-777, twice   both 201, SAME id 3, cash charged once (13000 left)
+  Not enough cash                      400 {"detail":"Not enough cash"}
+  content-type: application/json on every JSON response. Local responses ~1 ms.
+Shop checkout (shop.py): POST twice -> Order #1 $45,000, then Order #2 total $90,000.

@@ -1,0 +1,15 @@
+meta {
+  name: 4 Respray car 1
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8000/cars/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {"model": "Neon Coupe", "color": "gold"}
+}

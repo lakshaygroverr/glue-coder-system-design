@@ -1,0 +1,15 @@
+meta {
+  name: 2 Buy a Neon Coupe
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/cars
+  body: json
+  auth: none
+}
+
+body:json {
+  {"model": "Neon Coupe", "color": "pink"}
+}

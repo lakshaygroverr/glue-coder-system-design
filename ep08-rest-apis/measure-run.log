@@ -1,0 +1,186 @@
+fastapi 0.165.0 pydantic 2.14.4
+--- http://127.0.0.1:8000/cars
+HTTP/1.1 200 OK
+content-length: 25
+content-type: application/json
+
+{"cash":100000,"cars":[]}
+[200 0.008672s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"model":"Neon Coupe","color":"pink"}
+HTTP/1.1 201 Created
+content-length: 62
+content-type: application/json
+
+{"id":1,"model":"Neon Coupe","color":"pink","cash_left":55000}
+[201 0.001495s]
+--- http://127.0.0.1:8000/cars/1
+HTTP/1.1 200 OK
+content-length: 62
+content-type: application/json
+
+{"id":1,"model":"Neon Coupe","color":"pink","cash_left":55000}
+[200 0.001453s]
+--- -X PUT http://127.0.0.1:8000/cars/1 -H Content-Type:application/json -d {"model":"Neon Coupe","color":"gold"}
+HTTP/1.1 200 OK
+content-length: 62
+content-type: application/json
+
+{"id":1,"model":"Neon Coupe","color":"gold","cash_left":55000}
+[200 0.001119s]
+--- -X DELETE http://127.0.0.1:8000/cars/1
+HTTP/1.1 204 No Content
+
+
+[204 0.000937s]
+--- -X DELETE http://127.0.0.1:8000/cars/1
+HTTP/1.1 404 Not Found
+content-length: 41
+content-type: application/json
+
+{"detail":"Car not found in your garage"}
+[404 0.001095s]
+--- http://127.0.0.1:8000/cars/99
+HTTP/1.1 404 Not Found
+content-length: 41
+content-type: application/json
+
+{"detail":"Car not found in your garage"}
+[404 0.000655s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"model":"Tank"}
+HTTP/1.1 400 Bad Request
+content-length: 65
+content-type: application/json
+
+{"detail":"Pick one of: Neon Coupe, Beach Buggy, Police Cruiser"}
+[400 0.000665s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"color":"red"}
+HTTP/1.1 422 Unprocessable Entity
+content-length: 101
+content-type: application/json
+
+{"detail":[{"type":"missing","loc":["body","model"],"msg":"Field required","input":{"color":"red"}}]}
+[422 0.000874s]
+--- -X DELETE http://127.0.0.1:8000/cars
+HTTP/1.1 405 Method Not Allowed
+allow: GET
+content-length: 31
+content-type: application/json
+
+{"detail":"Method Not Allowed"}
+[405 0.000555s]
+=== idempotency
+--- -X PUT http://127.0.0.1:8000/wanted-level -H Content-Type:application/json -d {"stars":5}
+HTTP/1.1 200 OK
+content-length: 11
+content-type: application/json
+
+{"stars":5}
+[200 0.000879s]
+--- -X PUT http://127.0.0.1:8000/wanted-level -H Content-Type:application/json -d {"stars":5}
+HTTP/1.1 200 OK
+content-length: 11
+content-type: application/json
+
+{"stars":5}
+[200 0.001019s]
+--- -X PUT http://127.0.0.1:8000/wanted-level -H Content-Type:application/json -d {"stars":0}
+HTTP/1.1 200 OK
+content-length: 11
+content-type: application/json
+
+{"stars":0}
+[200 0.000586s]
+--- -X POST http://127.0.0.1:8000/crimes
+HTTP/1.1 200 OK
+content-length: 11
+content-type: application/json
+
+{"stars":1}
+[200 0.000693s]
+--- -X POST http://127.0.0.1:8000/crimes
+HTTP/1.1 200 OK
+content-length: 11
+content-type: application/json
+
+{"stars":2}
+[200 0.000676s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"model":"Police Cruiser"}
+HTTP/1.1 201 Created
+content-length: 67
+content-type: application/json
+
+{"id":2,"model":"Police Cruiser","color":"black","cash_left":25000}
+[201 0.000770s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"model":"Police Cruiser"}
+HTTP/1.1 400 Bad Request
+content-length: 28
+content-type: application/json
+
+{"detail":"Not enough cash"}
+[400 0.000623s]
+--- http://127.0.0.1:8000/cars
+HTTP/1.1 200 OK
+content-length: 91
+content-type: application/json
+
+{"cash":25000,"cars":[{"id":2,"model":"Police Cruiser","color":"black","cash_left":25000}]}
+[200 0.000808s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -H Idempotency-Key: order-777 -d {"model":"Beach Buggy"}
+HTTP/1.1 201 Created
+content-length: 64
+content-type: application/json
+
+{"id":3,"model":"Beach Buggy","color":"black","cash_left":13000}
+[201 0.000846s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -H Idempotency-Key: order-777 -d {"model":"Beach Buggy"}
+HTTP/1.1 201 Created
+content-length: 64
+content-type: application/json
+
+{"id":3,"model":"Beach Buggy","color":"black","cash_left":13000}
+[201 0.000629s]
+--- http://127.0.0.1:8000/cars
+HTTP/1.1 200 OK
+content-length: 156
+content-type: application/json
+
+{"cash":13000,"cars":[{"id":2,"model":"Police Cruiser","color":"black","cash_left":25000},{"id":3,"model":"Beach Buggy","color":"black","cash_left":13000}]}
+[200 0.000838s]
+--- -X POST http://127.0.0.1:8000/cars -H Content-Type:application/json -d {"model":"Neon Coupe"}
+HTTP/1.1 400 Bad Request
+content-length: 28
+content-type: application/json
+
+{"detail":"Not enough cash"}
+[400 0.000830s]
+openapi 200
+=== wikipedia
+20261101 21786
+20261102 25348
+20261103 26490
+20261104 25664
+20261105 28655
+20261106 29530
+20261107 28079
+20261108 31048
+20261109 43270
+20261110 64375
+20261111 62961
+20261112 73739
+20261113 74974
+20261114 72813
+20261115 82149
+20261116 106689
+20261117 153037
+20261118 519632
+20261119 750227
+[200 0.179337s]
+
+{"type":"standard","title":"Grand Theft Auto VI","displaytitle":"<i>Grand Theft Auto VI</i>","namespace":{"id":0,"text":""},"wikibase_item":"Q23648408","titles":{"canonical":"Grand_Theft_Auto_VI","normalized":"Grand Theft Auto VI","display":"<i>Grand Theft Auto VI</i>"},"pageid":70042775,"thumbnail":{"source":"https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled","width":282,"height":353},"originalimage":{"source":"https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled","width":282,"height":353},"lang":"en","dir":"ltr","revision":"1386831226","tid":"eeec1af2-e52b-11f1-a571-7811b74e6d83","timestamp":"2026-11-20T21:47:08Z","description":"2026 video game","description_source":"local","content_urls":{"desktop
+=== shop
+127.0.0.1 - - [20/Nov/2026 22:32:01] "POST /checkout HTTP/1.1" 200 -
+Order #1
+charged so far: $45,000
+127.0.0.1 - - [20/Nov/2026 22:32:01] "POST /checkout HTTP/1.1" 200 -
+Order #2
+charged so far: $90,000
