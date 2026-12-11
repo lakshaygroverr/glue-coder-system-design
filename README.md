@@ -14,6 +14,7 @@ One folder per episode. Each has its own README with the exact steps from the vi
 | 7. What is an API: call real APIs, a pretend "Sign in with Google", build your own API with a key and a rate limit | [ep07-what-is-an-api](ep07-what-is-an-api) |
 | 8. REST APIs with a GTA-style garage: GET/POST/PUT/DELETE, status codes, idempotency | [ep08-rest-apis](ep08-rest-apis) |
 | 9. Frontend vs backend: the one-cent shop, never trust the client | [ep09-frontend-backend](ep09-frontend-backend) |
+| 10. Latency vs throughput: ping vs download, workers vs queue, p99, the hockey stick | [ep10-latency-vs-throughput](ep10-latency-vs-throughput) |
 | Special: is it quantum-safe? ML-KEM keys + test any website | [quantum-pq](quantum-pq) |
 
 Free guides from the series: https://services.airlo.org/glue

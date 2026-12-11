@@ -1,0 +1,31 @@
+EP10 measured Dec 11 2026 (Docker container on my laptop, home connection; recordings: glue-reels/recorder/out/ep10long)
+
+1. Same connection
+   ping -c 5 1.1.1.1: 16.3 / 17.0 / 19.3 / 16.6 / 17.0 ms, avg 17.239 ms
+   1 KB download: 0.169 s, then 0.379 s (run twice: latency varies)
+   50 MB download: 3.268 s = about 122 Mbps (through Docker; the same download straight from Windows took 0.73 s)
+   (100 MB is refused by speed.cloudflare.com with 403, so 50 MB)
+
+2. server.py 10 + lat_vs_tput.py 20 10
+   one at a time: latency 301 ms | 3.3 requests/s
+   10 at once:    latency 302 ms | 32.9 requests/s
+
+3. server.py 1 + lat_vs_tput.py 20 10
+   one at a time: latency 301 ms | 3.3 requests/s
+   10 at once:    latency 3004 ms | 3.3 requests/s
+
+4. server_cached.py + percentiles.py
+   100 requests:       avg 7 ms | p50 1 | p95 2 | p99 302
+   + ONE 5 s timeout:  avg 57 ms | p50 1 | p95 2 | p99 303
+
+5. server.py 10 + ramp.py (20 s per step)
+    10 users | 5.7 req/s  | p50 300 ms
+    20 users | 11.5 req/s | p50 300 ms
+    40 users | 22.1 req/s | p50 300 ms
+    60 users | 31.3 req/s | p50 360 ms
+    80 users | 31.9 req/s | p50 900 ms
+   100 users | 32.2 req/s | p50 1400 ms
+   Live Locust UI (1 user/s up to 100): RPS levels off at ~33, p50 passes 1,100 ms at ~92 users.
+
+Theory: ceiling = 10 workers / 0.3 s = 33.3 req/s (Little's Law).
+Reel (Dec 8): ping nearest google.com avg 17.052 ms vs Google Mumbai avg 278.104 ms.
