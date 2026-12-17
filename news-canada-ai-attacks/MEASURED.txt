@@ -1,0 +1,23 @@
+
+Scanning site with 3 mistakes (90 common paths)
+90 requests in 58 ms
+
+FOUND /.env  (HTTP 200)
+  DB_PASSWORD=hunter2-demo
+  STRIPE_KEY=sk_live_DEMO_NOT_REAL
+  ADMIN_EMAIL=owner@example.com
+
+FOUND /.git/config  (HTTP 200)
+  [remote "origin"]
+  	url = https://github.com/example/shop.git
+
+FOUND /api/order  (HTTP 500)
+  Traceback (most recent call last):
+    File "/srv/shop/app.py", line 42
+  psycopg2.OperationalError: login failed: shop_admin
+
+Scanning FIXED site (90 common paths)
+90 requests in 56 ms
+0 secrets found.
+
+Same scan. Before: 3 leaks in 58 ms. After: 0.
