@@ -1,0 +1,16 @@
+
+1) Attacker uses the bug and steals the signing key
+  stolen key: a69c033c5ed465e9e4845759...
+  forged cookie: admin.3fe1ebb8c5bc24c5
+  (made on the attacker's own PC)
+
+2) Before the patch
+  forged cookie -> LOGGED IN AS ADMIN
+
+3) After the patch (bug fixed, same key)
+  forged cookie -> LOGGED IN AS ADMIN
+
+4) After ROTATING the key (new machine key)
+  forged cookie -> REJECTED
+
+Patch = bug fixed. New key = new locks.
